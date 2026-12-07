@@ -9,7 +9,7 @@ service cloud.firestore {
     function valid(d) {
       return d.keys().hasOnly(['name', 'machzor', 'score', 'tier', 'navy', 'games', 'at'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 16
-        && d.machzor in ['ה', 'ו', 'ז', 'ח', 'ט', 'אחר']
+        && d.machzor in ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'אחר']
         && d.score is int && d.score >= 0 && d.score <= 100000000
         && d.tier is int && d.tier >= 0 && d.tier <= 40
         && d.navy is bool

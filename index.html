@@ -520,7 +520,7 @@
       <p>Score: <b id="finalScore">0</b></p>
       <div class="savebox">
         <input id="overNameIn" class="nameIn" type="text" maxlength="16" placeholder="Your name" spellcheck="false" autocomplete="off">
-        <select id="machIn" class="machIn" title="מחזור"><option value="">מחזור?</option><option value="ה">מחזור ה</option><option value="ו">מחזור ו</option><option value="ז">מחזור ז</option><option value="ח">מחזור ח</option><option value="ט">מחזור ט</option><option value="אחר">אחר</option></select>
+        <select id="machIn" class="machIn" title="מחזור"><option value="">מחזור?</option><option value="א">מחזור א</option><option value="ב">מחזור ב</option><option value="ג">מחזור ג</option><option value="ד">מחזור ד</option><option value="ה">מחזור ה</option><option value="ו">מחזור ו</option><option value="ז">מחזור ז</option><option value="ח">מחזור ח</option><option value="ט">מחזור ט</option><option value="אחר">אחר</option></select>
         <button id="saveBtn" type="button" class="hidden">💾 SAVE MY SCORE</button>
       </div>
       <div class="copied" id="saveNote"></div>
@@ -556,9 +556,9 @@
 <div id="nameModal" class="modal hidden">
   <div class="panel">
     <h3>Who are you?</h3>
-    <div class="idrow"><input id="idName" type="text" maxlength="16" placeholder="Your name" autocomplete="nickname" spellcheck="false"><select id="idMach" class="machIn" title="מחזור"><option value="">מחזור?</option><option value="ה">מחזור ה</option><option value="ו">מחזור ו</option><option value="ז">מחזור ז</option><option value="ח">מחזור ח</option><option value="ט">מחזור ט</option><option value="אחר">אחר</option></select></div>
+    <div class="idrow"><input id="idName" type="text" maxlength="16" placeholder="Your name" autocomplete="nickname" spellcheck="false"><select id="idMach" class="machIn" title="מחזור"><option value="">מחזור?</option><option value="א">מחזור א</option><option value="ב">מחזור ב</option><option value="ג">מחזור ג</option><option value="ד">מחזור ד</option><option value="ה">מחזור ה</option><option value="ו">מחזור ו</option><option value="ז">מחזור ז</option><option value="ח">מחזור ח</option><option value="ט">מחזור ט</option><option value="אחר">אחר</option></select></div>
     <h3 style="margin-top:12px">Pick a mode</h3>
-    <div class="modes"><button type="button" id="modeN">😊 Normal</button><button type="button" id="modeH" class="hard">🔥 Hard</button><button type="button" id="modeE" class="evi">💀 Eviatar</button><button type="button" id="modeM" class="arc">🎮 Minigames</button></div>
+    <div class="modes"><button type="button" id="modeN">😊 Normal</button><button type="button" id="modeE" class="evi">💀 Eviatar</button><button type="button" id="modeM" class="arc">🎮 Minigames</button></div>
     <p class="modehint"><span id="modeSum"></span> <button type="button" id="rulesLink" class="linkbtn">📖 Rules</button></p>
     <div class="warn" id="nameWarn"></div>
     <div class="actions"><span style="flex:1"></span><button id="nameGo" class="add">Play!</button></div>
@@ -568,23 +568,19 @@
 <div id="rulesModal" class="modal hidden">
   <div class="panel">
     <h3>📖 How to play</h3>
-    <div class="rtabs"><button type="button" data-r="normal" class="sel">😊 Normal</button><button type="button" data-r="hard">🔥 Hard</button><button type="button" data-r="eviatar">💀 Eviatar</button><button type="button" data-r="minigames">🎮 Mini</button></div>
+    <div class="rtabs"><button type="button" data-r="normal" class="sel">😊 Normal</button><button type="button" data-r="eviatar">💀 Eviatar</button><button type="button" data-r="minigames">🎮 Mini</button></div>
     <ul class="tut rpage" data-r="normal">
       <li><span>👆</span><div><b>Drop lecturers</b> into the board. Two of the same <b>merge</b> into the next, bigger one.</div></li>
       <li><span>⭐</span><div>Every merge gives points, and <b>bigger merges give more</b>.</div></li>
       <li><span>🔴</span><div>Don't let the pile stay above the <b>dashed line</b> at the top, or it's <b>Moed Bet</b> (game over).</div></li>
       <li><span>🤫</span><div>Merge <b>two Oren Kurlands</b> to meet the secret character. The board resets but your score keeps going.</div></li>
     </ul>
-    <ul class="tut rpage hidden" data-r="hard">
+    
+    <ul class="tut rpage hidden" data-r="eviatar">
       <li class="rnote"><div>Everything from Normal, plus:</div></li>
-      <li><span>⏰</span><div><b>Pop quiz every 25 balls</b>, 4 choices, <b>15 seconds</b>. While it's open, a ball drops every 3 seconds.</div></li>
-      <li><span>✅</span><div>Right: <b>+25</b>. Wrong: <b>−50</b>, your biggest lecturer <b>drops a level</b> and your score is <b>frozen for 10 seconds</b>.</div></li>
       <li><span>🐢</span><div>A <b>turtle</b> pops up at random. Tap it within <b>3 seconds</b> or you lose your biggest lecturer.</div></li>
       <li><span>📚</span><div><b>Locked in the library:</b> two balls get chained. Tap the 🔒 <b>10 times</b> to break it.</div></li>
       <li><span>📝</span><div><b>Moed A:</b> 10 small balls drop at once.</div></li>
-    </ul>
-    <ul class="tut rpage hidden" data-r="eviatar">
-      <li class="rnote"><div>Everything from Hard, plus:</div></li>
       <li><span>⏰</span><div><b>Exam clock:</b> you start with 30 seconds. Merges and right answers add time. At zero: <b>pens down</b>, game over.</div></li>
       <li><span>📏</span><div><b>Narrow board:</b> wrong answers squeeze it a lot, right answers widen it a little.</div></li>
       <li><span>⚡</span><div>Quiz every <b>15 balls</b>, <b>10 seconds</b>, a ball every 2 seconds. Wrong: <b>−100</b> and you lose <b>two levels</b>.</div></li>
@@ -608,7 +604,7 @@
 <div id="lbModal" class="modal hidden">
   <div class="panel">
     <h3>🏆 Leaderboard</h3>
-    <div class="lbtabs"><button type="button" data-m="eviatar">💀 Eviatar</button><button type="button" data-m="hard">🔥 Hard</button><button type="button" data-m="normal">😊 Normal</button><button type="button" data-m="minigames">🎮 Mini</button></div>
+    <div class="lbtabs"><button type="button" data-m="eviatar">💀 Eviatar</button><button type="button" data-m="normal">😊 Normal</button><button type="button" data-m="minigames">🎮 Mini</button></div>
     <div id="lbList"><ul class="lb" id="lbUl"></ul></div>
     <div class="lbnote" id="lbNote"></div>
     <div class="actions"><span style="flex:1"></span><button id="lbDone">Done</button></div>
@@ -620,7 +616,7 @@
     <h3>Le Patate DDS</h3>
     <p style="font-size:17px;margin:10px 0 4px">Made by <b>Daniel Kozin</b></p>
     <p style="font-size:15px;margin:0 0 6px;color:#6a5fa0">Inspired by Guy Sokolik</p>
-    <p style="margin:12px 0 0"><button id="rulesBtn" class="add" type="button">📖 How to play: Normal, Hard, Eviatar</button></p>
+    <p style="margin:12px 0 0"><button id="rulesBtn" class="add" type="button">📖 How to play: Normal, Eviatar, Minigames</button></p>
     <p id="testWrap" class="hidden" style="margin:10px 0 0"><button id="testBtn" class="add" type="button">🧪 Test run: 4 Gilas</button> <button id="testBtnE" class="add" type="button">🧪 Eviatar test: 4 Gilas → 8200</button> <button id="adminBtn" class="add" type="button">📊 Admin panel</button></p>
     <p id="testMinis" class="hidden" style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px"><b style="width:100%;font-size:14px">🧪 Try a minigame (Eviatar mode):</b><button class="add" type="button" data-mini="who">🧩 Who's this?</button><button class="add" type="button" data-mini="memory">🃏 Memory</button><button class="add" type="button" data-mini="react">⏱️ Exam starts NOW</button><button class="add" type="button" data-mini="coffee">☕ Coffee</button><button class="add" type="button" data-mini="mistake">🔍 Find the mistake</button><button class="add" type="button" data-mini="type">⌨️ Type the word</button><button class="add" type="button" data-mini="tf">✅❌ True/False</button><button class="add" type="button" data-mini="match">🔗 Match it</button></p>
     <div class="actions"><span style="flex:1"></span><button id="infoDone">Done</button><span style="flex:1"></span></div>
@@ -630,7 +626,7 @@
 <div id="eviModal" class="modal hidden">
   <div class="panel">
     <h3>💀 Eviatar mode</h3>
-    <p class="hint">Everything from Hard mode, plus:</p>
+    <p class="hint">Everything from Normal mode, plus:</p>
     <ul class="tut">
       <li><span>⏰</span><div><b>The exam clock:</b> you start with <b>30 seconds</b>. Every merge adds time (bigger merges add more) and right answers add a lot. At zero: <b>pens down</b>, game over.</div></li>
       <li><span>📏</span><div><b>A narrow board:</b> it starts at about two-thirds width. A <b>wrong answer squeezes it a lot</b>, a right answer widens it a little.</div></li>
@@ -644,6 +640,9 @@
       <li><span>🧱</span><div><b>Midterm wall:</b> every 20 balls, a bar blocks the middle of the board for the next 35 balls.</div></li>
       <li><span>🕶️</span><div><b>He's watching:</b> don't drop for 5 seconds and Eviatar drops one for you.</div></li>
       <li><span>📝</span><div><b>Final exam</b> every 100 balls: 3 questions in a row. All right = big bonus. One wrong = you lose your biggest character.</div></li>
+      <li><span>🐢</span><div>A <b>turtle bubble</b> pops up at random. Tap it within <b>3 seconds</b> or your <b>biggest character gets deleted</b>.</div></li>
+      <li><span>📚</span><div><b>Locked in the library without a card!</b> Sometimes two balls get chained together. <b>Tap the 🔒 lock 10 times</b> to break out and they merge.</div></li>
+      <li><span>📝</span><div><b>Moed A started!</b> 10 small balls drop on the board at once.</div></li>
       <li><span>✖️2</span><div>All points are <b>doubled</b>.</div></li>
     </ul>
     <div class="actions"><button id="eviBack" class="ghost" type="button">Back</button><span style="flex:1"></span><button id="eviGo" class="add" type="button">Bring it on 💀</button></div>
@@ -2583,7 +2582,7 @@ let QUESTIONS = null;
 let MISTAKES = [], mistakeBag = [];
 fetch('mistakes.json').then(r => r.ok ? r.json() : null).then(v => { if (Array.isArray(v) && v.length) MISTAKES = v; }).catch(() => {});
 fetch('questions.json').then(r => r.ok ? r.json() : null).then(v => { if (Array.isArray(v) && v.length) QUESTIONS = v; }).catch(() => {});
-let gameMode = 'normal', pickedMode = ['hard', 'eviatar', 'minigames'].includes(store.get('lupatat-mode', 'normal')) ? store.get('lupatat-mode', 'normal') : 'normal';
+let gameMode = 'normal', pickedMode = ['eviatar', 'minigames'].includes(store.get('lupatat-mode', 'normal')) ? store.get('lupatat-mode', 'normal') : 'normal';
 let qActive = null, qDrops = 0, qStart = 0, qLastAuto = 0, qBag = [];
 const qwrap = document.getElementById('qwrap'), qTimeEl = document.getElementById('qTime'), qBarEl = document.getElementById('qBar');
 function shuffled(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -3029,7 +3028,7 @@ const nameModal = document.getElementById('nameModal');
 const FIREBASE_CONFIG = {"apiKey": "AIzaSyCyOjxfVO8SY_i2iTSNL9nkgo2iXJuvWWI", "authDomain": "le-patate-dds.firebaseapp.com", "projectId": "le-patate-dds", "storageBucket": "le-patate-dds.firebasestorage.app", "messagingSenderId": "915129683286", "appId": "1:915129683286:web:462ebba03178ae13721af7"};
 const FB_VER = '10.12.2', LB_MODES = ['normal', 'hard', 'eviatar', 'minigames'], LB_COLL = m => 'scores_' + m;
 const lbKey = (n, mz) => 'u_' + Array.from(n.trim().toLowerCase() + (mz ? '~~' + mz : '')).map(ch => /[a-z0-9_.-]/.test(ch) ? ch : '~' + ch.codePointAt(0).toString(36)).join('');
-const MACH = ['ה', 'ו', 'ז', 'ח', 'ט', 'אחר'];
+const MACH = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'אחר'];
 const LB_MAX = 1000000;
 const lbRank = r => [r.score, r.navy ? 1 : 0, r.tier]; // the highest score in a single game wins
 const lbCmp = (a, b) => { const x = lbRank(a), y = lbRank(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; };
@@ -3373,18 +3372,16 @@ function startTestRun(mode){
   floatText(mode === 'eviatar' ? '🧪 EVIATAR TEST: 4 GILAS' : '🧪 TEST RUN: 4 GILAS', W/2, 200, '#ffd43b', 22);
 }
 const tutModal = document.getElementById('tutModal');
-const MODE_SUM = {normal: 'Merge lecturers, keep the pile below the dashed line.', hard: 'Plus pop quizzes every 25 balls, a turtle and random events.', eviatar: 'Everything in Hard, plus an exam clock, a shrinking board and minigames.', minigames: 'No balls: endless quizzes and minigames, 3 lives.'};
+const MODE_SUM = {normal: 'Merge lecturers, keep the pile below the dashed line.', hard: 'Plus pop quizzes every 25 balls, a turtle and random events.', eviatar: 'Pop quizzes, a turtle, an exam clock, a shrinking board and minigames.', minigames: 'No balls: endless quizzes and minigames, 3 lives.'};
 function setPicked(m){
   pickedMode = m; store.set('lupatat-mode', m);
   const ms = document.getElementById('modeSum'); if (ms) ms.textContent = MODE_SUM[m] || '';
   document.getElementById('modeN').classList.toggle('sel', m === 'normal');
-  document.getElementById('modeH').classList.toggle('sel', m === 'hard');
   document.getElementById('modeE').classList.toggle('sel', m === 'eviatar');
   document.getElementById('modeM').classList.toggle('sel', m === 'minigames');
   document.getElementById('nameGo').textContent = m === 'eviatar' ? 'Play Eviatar 💀' : m === 'hard' ? 'Play hard 🔥' : m === 'minigames' ? 'Play minigames 🎮' : 'Play!';
 }
 document.getElementById('modeN').onclick = () => setPicked('normal');
-document.getElementById('modeH').onclick = () => setPicked('hard');
 document.getElementById('modeE').onclick = () => setPicked('eviatar');
 document.getElementById('modeM').onclick = () => setPicked('minigames');
 document.getElementById('arcadeBtn').onclick = () => { askName(); setPicked('minigames'); };
