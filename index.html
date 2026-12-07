@@ -153,6 +153,7 @@
   .admt .anon{color:#adb5bd}
   .admt .u82{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:900;color:#2bff88;background:#021a0a;border:2px solid #2bff88;border-radius:6px;padding:0 3px}
   .admscroll{overflow-x:auto}
+  .admmore{display:flex;gap:8px;margin-top:6px}
   .admwarn{background:#fff3bf;border-radius:10px;padding:10px;font-size:14px;color:#5c3c00;margin-top:8px}
   .admnote{font-size:13px;color:#6a5fa0;margin:4px 0 0}
   .ltoast{position:fixed;left:50%;top:64px;transform:translate(-50%,-20px);opacity:0;z-index:60;pointer-events:none;max-width:min(92vw,360px);
@@ -3249,10 +3250,10 @@ async function loadAdmin(){
       if (!nx && now - st.at < 30*60000) return '🟢 Maybe still playing';
       return '<span class="anon">Left without finishing</span>';
     };
-    h += '<h4>Latest started games</h4><div class="admscroll"><table class="admt"><tr><th>When</th><th>Player</th><th>Mode</th><th>What happened</th><th></th></tr>' +
-      starts.slice(0, 25).map(e => `<tr><td>${ago(e.at)}</td><td>${who2(e)}</td><td>${MODE_NAME[e.mode] || esc(e.mode)}</td><td>${status(e)}</td><td>${e.dev === 'm' ? '📱' : '💻'}</td></tr>`).join('') + '</table></div>';
-    h += '<h4>Last 40 finished games</h4><div class="admscroll"><table class="admt"><tr><th>When</th><th>Player</th><th>Mode</th><th>Score</th><th>Biggest</th><th>Length</th><th>Quiz</th><th>Mini</th><th>Ended</th><th></th></tr>' +
-      games.slice(0, 40).map(e => `<tr><td>${ago(e.at)}</td><td>${who2(e)}</td><td>${MODE_NAME[e.mode] || esc(e.mode)}</td><td><b>${e.score}</b></td><td>${tierCell(e)}</td><td>${mmss(e.dur || 0)}</td><td>${e.qok || 0}/${e.qn || 0}</td><td>${e.mok || 0}/${(e.mok || 0) + (e.mbad || 0)}</td><td>${esc(END[e.end] || e.end)}</td><td>${e.dev === 'm' ? '📱' : '💻'}</td></tr>`).join('') + '</table></div>';
+    h += `<h4>Latest started games (${starts.length})</h4><div class="admscroll"><table class="admt" data-more="20">`+'<tr><th>When</th><th>Player</th><th>Mode</th><th>What happened</th><th></th></tr>' +
+      starts.map(e => `<tr><td>${ago(e.at)}</td><td>${who2(e)}</td><td>${MODE_NAME[e.mode] || esc(e.mode)}</td><td>${status(e)}</td><td>${e.dev === 'm' ? '📱' : '💻'}</td></tr>`).join('') + '</table></div>';
+    h += `<h4>Finished games (${games.length})</h4><div class="admscroll"><table class="admt" data-more="20">`+'<tr><th>When</th><th>Player</th><th>Mode</th><th>Score</th><th>Biggest</th><th>Length</th><th>Quiz</th><th>Mini</th><th>Ended</th><th></th></tr>' +
+      games.map(e => `<tr><td>${ago(e.at)}</td><td>${who2(e)}</td><td>${MODE_NAME[e.mode] || esc(e.mode)}</td><td><b>${e.score}</b></td><td>${tierCell(e)}</td><td>${mmss(e.dur || 0)}</td><td>${e.qok || 0}/${e.qn || 0}</td><td>${e.mok || 0}/${(e.mok || 0) + (e.mbad || 0)}</td><td>${esc(END[e.end] || e.end)}</td><td>${e.dev === 'm' ? '📱' : '💻'}</td></tr>`).join('') + '</table></div>';
     const per = {};
     log.forEach(e => { const p = per[e.v] || (per[e.v] = {v: e.v, n: '', m: '', games: 0, time: 0, best: {}, last: 0, first: Infinity, visits: 0, dev: e.dev});
       if (e.n && !p.n){ p.n = e.n; p.m = e.m; } p.last = Math.max(p.last, e.at); p.first = Math.min(p.first, e.at);
@@ -3273,10 +3274,31 @@ async function loadAdmin(){
   const mz = {}; all.forEach(d => { const k = d.machzor || '(none)'; (mz[k] = mz[k] || {n: new Set(), best: 0}); mz[k].n.add(String(d.name).toLowerCase()); mz[k].best = Math.max(mz[k].best, d.score || 0); });
   h += '<h4>By מחזור</h4><table class="admt"><tr><th>מחזור</th><th>Players</th><th>Best score</th></tr>' +
     Object.entries(mz).sort((a, b) => b[1].n.size - a[1].n.size).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n.size}</td><td>${v.best}</td></tr>`).join('') + '</table>';
-  const recent = all.slice().sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 15);
-  h += '<h4>Latest saves</h4><div class="admscroll"><table class="admt"><tr><th>When</th><th>Player</th><th>Mode</th><th>Best score</th><th>Biggest</th><th>Saves</th></tr>' +
+  const recent = all.slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+  h += `<h4>Latest saves (${recent.length})</h4><div class="admscroll"><table class="admt" data-more="20">`+'<tr><th>When</th><th>Player</th><th>Mode</th><th>Best score</th><th>Biggest</th><th>Saves</th></tr>' +
     recent.map(d => `<tr><td>${d.at ? ago(d.at) : '-'}</td><td>${esc(d.name || '?')}${d.machzor && d.machzor !== 'אחר' ? ` <span class="mz">- מחזור ${esc(d.machzor)}</span>` : ''}</td><td>${MODE_NAME[d.mode]}</td><td><b>${d.score}</b></td><td>${tierCell({...d, mode: d.mode})}</td><td>${d.games || 0}</td></tr>`).join('') + '</table></div>';
   body.innerHTML = h;
+  admMore(body);
+}
+// long admin tables show 20 rows at first, with buttons to reveal more
+function admMore(root){
+  root.querySelectorAll('table[data-more]').forEach(t => {
+    const step = +t.dataset.more, rows = [...t.rows].slice(1);
+    if (rows.length <= step) return;
+    let shown = step;
+    const bar = document.createElement('div'); bar.className = 'admmore';
+    const more = document.createElement('button'), all = document.createElement('button');
+    more.type = all.type = 'button'; more.className = all.className = 'ghost';
+    const upd = () => {
+      rows.forEach((r, i) => r.style.display = i < shown ? '' : 'none');
+      const left = rows.length - shown;
+      more.textContent = `Show ${Math.min(step, left)} more`; all.textContent = `Show all (${left} left)`;
+      bar.style.display = left > 0 ? '' : 'none';
+    };
+    more.onclick = () => { shown += step; upd(); };
+    all.onclick = () => { shown = rows.length; upd(); };
+    bar.append(more, all); t.parentElement.after(bar); upd();
+  });
 }
 
 // ---------- live teasing: whoever is above you on the board lets you know ----------
