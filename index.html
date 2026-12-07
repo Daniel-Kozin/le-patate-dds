@@ -633,7 +633,7 @@
       <li><span>⚡</span><div>A quiz every <b>15 balls</b>, <b>10 seconds</b> to answer, and a ball drops every <b>2 seconds</b> while you think.</div></li>
       <li><span>❌</span><div>Wrong: <b>−100</b>, your biggest character drops <b>two levels</b>, and you fail the course for 15 seconds.</div></li>
       <li><span>👀</span><div><b>Questions about your board:</b> "How many Omers are on the board?" You get 5 seconds.</div></li>
-      <li><span>🧠</span><div><b>Recite the lecture:</b> 5 faces flash, then tap them in the same order in the strip under the board.</div></li>
+      <li><span>🧠</span><div><b>Recite the lecture:</b> 4 faces flash, then tap them in the same order in the strip under the board.</div></li>
       <li><span>⌨️</span><div><b>Type the word:</b> a nasty long word pops up. Type it exactly before the timer runs out (half a second per letter, plus 1.5 seconds). Wrong or too slow counts as a wrong answer.</div></li>
       <li><span>🎲</span><div><b>Random minigames</b> (the game keeps running!): 🧩 Who's this?, 🃏 Memory pairs, ⏱️ The exam starts NOW (tap on green, not before), ☕ Coffee break (tap fast for turbo drops) and 🔍 Find the mistake (tap the wrong line of a derivation).</div></li>
       <li><span>💣</span><div><b>Bomb ball:</b> merge it within 15 seconds or it blows up everything it touches.</div></li>
@@ -2106,13 +2106,13 @@ function explode(b){
   floatText('💥 BOOM!', b.x, b.y - 20, '#ff922b', 28);
   sideNote('#e03131', '💥 בום!', hit.length ? `הפצצה לקחה איתה ${hit.length} כדורים` : 'הפצצה התפוצצה לבד', 3000);
 }
-// recite the lecture: 5 faces flash, then tap them in order in the strip under the board
+// recite the lecture: 4 faces flash, then tap them in order in the strip under the board
 const rwrap = document.getElementById('rwrap'), rFace = document.getElementById('rFace'), rDots = document.getElementById('rDots'), rMsg = document.getElementById('rMsg');
 function reciteStart(){
   const pool = []; for (let t = 0; t < N; t++) if (isSeen(t)) pool.push(t);
   reciteNext = simTime + 40 + Math.random()*20;
   if (pool.length < 2) return;
-  const seq = Array.from({length: isArcade() ? 3 : 5}, () => pick(pool));
+  const seq = Array.from({length: isArcade() ? 3 : 4}, () => pick(pool));
   recite = {seq, i: 0, phase: 'show', shownAt: simTime, step: -1, deadline: 0};
   rDots.innerHTML = ''; seq.forEach(() => rDots.appendChild(document.createElement('i')));
   rMsg.textContent = 'Remember the order…'; document.getElementById('rTime').textContent = '';
