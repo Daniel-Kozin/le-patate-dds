@@ -3175,6 +3175,8 @@ document.getElementById('admClose').onclick = () => { adminModal.classList.add('
 document.getElementById('admTools').onclick = () => { adminModal.classList.add('hidden'); paused = true; infoModal.classList.remove('hidden'); };
 // the test site (#test) opens on the admin panel instead of the start screen
 if (location.hash === '#test') setTimeout(() => { nameModal.classList.add('hidden'); openAdmin(); }, 50);
+// switching to #test in an already open tab only changes the hash, so reload to enter test mode
+window.addEventListener('hashchange', () => { if (location.hash === '#test') location.reload(); });
 document.getElementById('admRefresh').onclick = () => loadAdmin();
 adminModal.addEventListener('click', e => { if (e.target === adminModal){ adminModal.classList.add('hidden'); askName(); } });
 function openAdmin(){ closeInfo(); paused = true; adminModal.classList.remove('hidden'); loadAdmin(); }
